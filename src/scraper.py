@@ -30,8 +30,8 @@ from src.config import BASE_DIR, RAW_CSV
 # ===================== CẤU HÌNH =====================
 INPUT_DIR = BASE_DIR / "data" / "html"   # thư mục chứa các trang Agoda đã lưu
 OUTPUT_FILE = RAW_CSV                     # data/hotels_raw.csv (collect.py đọc file này)
-PER_CITY = 10      # mỗi thành phố lấy tối đa bao nhiêu chỗ ở (None = lấy hết)
-LIMIT = 78         # tổng số chỗ ở tối đa (None = không giới hạn)
+PER_CITY = None      # mỗi thành phố lấy tối đa bao nhiêu chỗ ở (None = lấy hết)
+LIMIT = None         # tổng số chỗ ở tối đa (None = không giới hạn)
 
 COLUMNS = ["ten_cho_o", "thanh_pho", "vung_mien", "loai_hinh", "so_sao", "gia_phong",
            "diem_danh_gia", "so_luot_danh_gia", "ngay_cap_nhat", "hinh_anh"]
