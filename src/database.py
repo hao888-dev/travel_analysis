@@ -49,10 +49,10 @@ class TravelDB:
         return sqlite3.connect(self.db_path)
 
     def create_table(self):
-        with self._connect() as conn:
+        with self._connect() as conn: # Tạo kết nối đến cơ sở dữ liệu SQLite và gán đối tượng kết nối cho biến `conn`
             conn.execute(CREATE_TABLE_SQL)
             # CSDL tạo từ bản cũ chưa có cột hinh_anh -> thêm cột này vào
-            existing = [row[1] for row in conn.execute("PRAGMA table_info(cho_o)")]
+            existing = [row[1] for row in conn.execute("PRAGMA table_info(cho_o)")] # Lấy danh sách tên các cột
             if "hinh_anh" not in existing:
                 conn.execute("ALTER TABLE cho_o ADD COLUMN hinh_anh TEXT")
 

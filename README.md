@@ -7,7 +7,7 @@
 Mở PowerShell **tại thư mục có file `app.py`**:
 
 ```bash
-pip install -r requirements.txt
+py -m pip install -r requirements.txt
 ```
 
 Sau đó chạy lần lượt 3 lệnh theo đúng thứ tự:
