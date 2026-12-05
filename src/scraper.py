@@ -37,7 +37,8 @@ COLUMNS = ["ten_cho_o", "thanh_pho", "vung_mien", "loai_hinh", "so_sao", "gia_ph
            "diem_danh_gia", "so_luot_danh_gia", "ngay_cap_nhat", "hinh_anh"]
 
 # Tên thành phố trên Agoda -> tên dùng trong app
-CITY_NAMES = {"Hồ Chí Minh": "TP. Hồ Chí Minh", "Sapa": "Sa Pa", "Thừa Thiên Huế": "Huế"}
+CITY_NAMES = {"Hồ Chí Minh": "TP. Hồ Chí Minh", "Sapa": "Sa Pa", "Thừa Thiên Huế": "Huế",
+              "Đảo Phú Quốc": "Phú Quốc"}
 
 REGIONS = {
     "Hà Nội": "Miền Bắc", "Hạ Long": "Miền Bắc", "Sa Pa": "Miền Bắc", "Ninh Bình": "Miền Bắc",
@@ -53,7 +54,7 @@ TYPE_KEYWORDS = [
     ("Resort", ["resort", "khu nghỉ dưỡng"]),
     ("Căn hộ", ["căn hộ", "apartment", "residence", "condotel"]),
     ("Homestay", ["homestay", "nhà dân", "villa", "biệt thự"]),
-    ("Nhà nghỉ", ["nhà nghỉ", "nhà khách", "hostel", "guesthouse", "motel"]),
+    ("Nhà nghỉ", ["nhà nghỉ", "nhà khách", "hostel", "guesthouse", "motel", "lodge", "giường và bữa sáng"]),
 ]
 
 
@@ -91,7 +92,10 @@ def parse_card(card, saved_date: str) -> dict | None:
     # Hạng sao và loại hình, ví dụ: "3 sao trên 5 3 sao Căn hộ dịch vụ"
     star_text = text_of(card, '[data-element-name="ssr-property-card-star-rating"]') or ""
     stars = re.search(r"([\d.]+) sao trên 5", star_text)
-    type_text = re.sub(r".*[\d.]+ sao ", "", star_text) if "sao trên 5" in star_text else ""
+    # Nhãn loại hình nằm sau "N sao trên 5", vd "3 sao trên 5 3 sao Căn hộ dịch vụ" -> "Căn hộ dịch vụ";
+    # chỉ có "4 sao trên 5" (không có nhãn) -> "" để đoán theo tên chỗ ở
+    after = star_text.split("sao trên 5", 1)[1] if "sao trên 5" in star_text else ""
+    type_text = re.sub(r"^\s*[\d.]+ sao\s*", "", after).strip()
 
     # Điểm và số lượt đánh giá, ví dụ: "Xếp hạng trung bình Tuyệt vời 8,5/10 với 6.783 bài đánh giá"
     review = card.find(attrs={"aria-label": re.compile(r"/10 với")})

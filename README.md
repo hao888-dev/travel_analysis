@@ -4,19 +4,30 @@
 
 ## 1. Cài đặt và chạy
 
-Mở PowerShell **tại thư mục có file `app.py`**:
+Dự án dùng **môi trường ảo (venv)** để chạy giống nhau trên mọi máy. Mở PowerShell **tại thư mục có file `app.py`**.
 
-```bash
-py -m pip install -r requirements.txt
+**Lần đầu trên mỗi máy** (chỉ làm 1 lần):
+
+```powershell
+py -m venv .venv                            # tạo môi trường ảo (máy không có lệnh py: python -m venv .venv)
+.venv\Scripts\Activate.ps1                  # kích hoạt, đầu dòng lệnh hiện (.venv)
+python -m pip install -r requirements.txt   # cài thư viện vào môi trường ảo
 ```
 
-Sau đó chạy lần lượt 3 lệnh theo đúng thứ tự:
+**Mỗi lần chạy:** kích hoạt môi trường ảo, rồi chạy lần lượt 3 lệnh theo đúng thứ tự:
 
-```bash
+```powershell
+.venv\Scripts\Activate.ps1
 python scrape.py                  # Bước 1: cào dữ liệu từ các trang Agoda trong data/html/
 python init_db.py                 # Bước 2–4: đọc CSV -> làm sạch -> nạp vào SQLite
 python -m streamlit run app.py    # Bước 5–7: mở ứng dụng tại http://localhost:8501
 ```
+
+> - Nếu PowerShell báo *running scripts is disabled*, chạy 1 lần: `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`, rồi kích hoạt lại.
+> - Có thể bỏ bước kích hoạt và gọi thẳng Python trong môi trường ảo, ví dụ: `.venv\Scripts\python -m streamlit run app.py`.
+> - Trong VS Code: `Ctrl + Shift + P` → **Python: Select Interpreter** → chọn bản có `.venv`.
+> - Thư mục `.venv` không đưa lên GitHub (đã khai báo trong `.gitignore`). Sau khi clone về, mỗi máy tự tạo môi trường ảo theo các bước trên.
+> - macOS/Linux: dùng `python3 -m venv .venv` và `source .venv/bin/activate`.
 
 ### Chuẩn bị trang Agoda (trước khi chạy `scrape.py`)
 
@@ -25,7 +36,7 @@ python -m streamlit run app.py    # Bước 5–7: mở ứng dụng tại http:
 3. Bấm **Ctrl + S**, lưu vào thư mục `data/html/`, đặt tên theo thành phố (ví dụ `da-lat.html`).
 4. Lặp lại với các thành phố khác, mỗi thành phố 1 trang.
 
-Số chỗ ở lấy về chỉnh ở 2 biến đầu file `src/scraper.py`: `PER_CITY` (mỗi thành phố tối đa, mặc định 10) và `LIMIT` (tổng tối đa, mặc định 78).
+Số chỗ ở lấy về chỉnh ở 2 biến đầu file `src/scraper.py`: `PER_CITY` (mỗi thành phố tối đa) và `LIMIT` (tổng tối đa); đặt `None` để lấy toàn bộ.
 
 > Chưa có dữ liệu thì app vẫn mở được và hiện hướng dẫn. Cũng có thể thêm chỗ ở thủ công ở trang **Quản lý dữ liệu**.
 
@@ -120,7 +131,7 @@ Mọi người tuân theo các quy ước sau để code đồng bộ:
 5. **Đặt tên:** biến và hàm dùng `snake_case` (`clean_data`, `gia_phong`), lớp dùng `PascalCase` (`TravelDB`), hằng số viết hoa (`RAW_CSV`).
 6. **Chú thích:** mỗi hàm có docstring tiếng Việt mô tả việc hàm làm, kèm ví dụ nếu cần.
 
-## 6. Chức năng (đối chiếu yêu cầu đề tài 5)
+## 6. Chức năng
 
 | Yêu cầu của đề | Trang trong app |
 |---|---|
@@ -134,11 +145,11 @@ Mọi người tuân theo các quy ước sau để code đồng bộ:
 
 ### 7.1. Nguồn dữ liệu
 
-> ✏️ *Điền sau khi cào dữ liệu:*
-> - **Nguồn:** Agoda.com. Nhóm lưu các trang kết quả tìm kiếm bằng trình duyệt, sau đó dùng chương trình Python (BeautifulSoup) trích xuất dữ liệu. Dữ liệu chỉ dùng cho mục đích học tập.
-> - **Điều kiện tra giá:** nhận phòng ../../2026, 1 đêm, 2 người lớn
-> - **Thời gian thu thập:** ../../2026
-> - **Quy mô:** ... chỗ ở, ... thành phố
+- **Nguồn:** Agoda.com. Nhóm lưu trang kết quả tìm kiếm đầu tiên của mỗi thành phố bằng trình duyệt, sau đó dùng chương trình Python (BeautifulSoup, `src/scraper.py`) trích xuất dữ liệu. Dữ liệu chỉ dùng cho mục đích học tập.
+- **Thời gian thu thập:** 03/12/2026.
+- **Điều kiện tra giá:** nhận phòng 09/12/2026, 2 người lớn; riêng Đà Lạt nhận phòng 11/12/2026, 1 người lớn. Giá là **giá mỗi đêm, chưa gồm thuế và phí**.
+- **Quy mô:** 577 chỗ ở, 9 thành phố: Hà Nội (68), Hạ Long (87), Sa Pa (65), Huế (87), Đà Nẵng (59), Nha Trang (46), Đà Lạt (79), TP. Hồ Chí Minh (44), Phú Quốc (42).
+- **Tệp nguồn:** các trang đã lưu nằm trong `data/html/`.
 
 ### 7.2. Cấu trúc file `data/hotels_raw.csv`
 
