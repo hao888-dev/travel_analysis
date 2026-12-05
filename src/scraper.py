@@ -32,6 +32,7 @@ INPUT_DIR = BASE_DIR / "data" / "html"   # thư mục chứa các trang Agoda đ
 OUTPUT_FILE = RAW_CSV                     # data/hotels_raw.csv (collect.py đọc file này)
 PER_CITY = None      # mỗi thành phố lấy tối đa bao nhiêu chỗ ở (None = lấy hết)
 LIMIT = None         # tổng số chỗ ở tối đa (None = không giới hạn)
+COLLECTED_DATE = "03/12/2026"
 
 COLUMNS = ["ten_cho_o", "thanh_pho", "vung_mien", "loai_hinh", "so_sao", "gia_phong",
            "diem_danh_gia", "so_luot_danh_gia", "ngay_cap_nhat", "hinh_anh"]
@@ -127,7 +128,7 @@ def parse_file(path: Path) -> list[dict]:
     """Đọc toàn bộ thẻ khách sạn trong 1 file HTML đã lưu."""
     html = path.read_text(encoding="utf-8", errors="ignore")
     soup = BeautifulSoup(html, "html.parser")
-    saved_date = datetime.fromtimestamp(path.stat().st_mtime).strftime("%d/%m/%Y")
+    saved_date = COLLECTED_DATE or datetime.fromtimestamp(path.stat().st_mtime).strftime("%d/%m/%Y")
 
     cards = soup.select('li[data-selenium="hotel-item"]')
     rows = [row for row in (parse_card(card, saved_date) for card in cards) if row]
