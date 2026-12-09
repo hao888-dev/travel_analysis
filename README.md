@@ -44,11 +44,11 @@ Số chỗ ở lấy về chỉnh ở 2 biến đầu file `src/scraper.py`: `PE
 
 | Thành viên | MSSV | Phụ trách |
 |---|---|---|
-| Nguyễn Chí Hào (nhóm trưởng) | 50.01.104.043 | `app.py`: phần khung (cấu hình trang, CSS, các hàm dùng chung, điều hướng) và các trang Thống kê, So sánh điểm đến, Gợi ý điểm đến; `init_db.py` (chạy pipeline); `.streamlit/config.toml`; slide và demo |
-| Võ Hoàng Quân | 50.01.104.127 | `app.py`: trang Tra cứu và trang Quản lý dữ liệu (form thêm/sửa, xoá); `src/charts.py` (biểu đồ); `src/icons.py` (icon giao diện) |
-| Nguyễn Thanh Phong | 50.01.104.118 | `src/database.py` (CSDL, CRUD, tìm kiếm), `src/clean.py` (làm sạch dữ liệu), `schema.sql` |
+| Nguyễn Chí Hào (nhóm trưởng) | 50.01.104.043 | `app.py`: phần khung (cấu hình trang, CSS, các hàm dùng chung, điều hướng) và các trang Thống kê, So sánh điểm đến, Gợi ý điểm đến; `init_db.py` (chạy pipeline); `.streamlit/config.toml`; slide và viết báo cáo |
+| Võ Hoàng Quân | 50.01.104.127 | `app.py`: trang Tra cứu và trang Quản lý dữ liệu (form thêm/sửa, xoá); `src/charts.py` (biểu đồ); `src/icons.py` (icon giao diện); demo web |
+| Nguyễn Thanh Phong | 50.01.104.118 | `src/database.py` (CSDL, CRUD, tìm kiếm), `src/clean.py` (làm sạch dữ liệu), `schema.sql`; thuyết trình |
 | Lê Nhật Trí | 50.01.104.167 | `src/scraper.py`, `scrape.py` (cào dữ liệu Agoda); thu thập dữ liệu thật |
-| Nguyễn Đức Tính | 50.01.104.163 | `src/config.py` (cấu hình), `src/collect.py` (đọc dữ liệu), `src/analysis.py` (phân tích, xếp hạng điểm đến); báo cáo |
+| Nguyễn Đức Tính | 50.01.104.163 | `src/config.py` (cấu hình), `src/collect.py` (đọc dữ liệu), `src/analysis.py` (phân tích, xếp hạng điểm đến) |
 
 ## 3. Cấu trúc thư mục
 
